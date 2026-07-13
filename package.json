@@ -1,0 +1,35 @@
+{
+  "name": "scrcpy-hub",
+  "version": "0.1.0",
+  "description": "A GUI manager for scrcpy with multi-device tab support",
+  "main": "dist/main/index.js",
+  "scripts": {
+    "dev": "tsx scripts/dev-runner.ts",
+    "build": "npm run build:main && npm run build:preload && npm run build:renderer",
+    "build:main": "vite build --config vite.main.config.ts",
+    "build:preload": "vite build --config vite.preload.config.ts",
+    "build:renderer": "vite build --config vite.config.ts",
+    "package": "npm run build && cross-env CSC_LINK=\"\" CSC_KEY_PASSWORD=\"\" CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder",
+    "typecheck": "vue-tsc --noEmit",
+    "download:scrcpy": "tsx scripts/download-scrcpy.ts"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3.1",
+    "electron-store": "^8.2.0",
+    "element-plus": "^2.9.7",
+    "pinia": "^2.3.1",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "cross-env": "^10.1.0",
+    "electron": "^35.7.5",
+    "electron-builder": "^25.1.8",
+    "sass": "^1.89.1",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.4",
+    "vue-tsc": "^2.2.10"
+  }
+}
